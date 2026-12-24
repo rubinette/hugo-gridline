@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="600">
+  <style>.bg{fill:#fbfbf8}.gl{stroke:#e3e3dc}.bx{fill:#fff;stroke:#676762}.ln{stroke:#676762}.tx{stroke:#c5c5bd}.ac{fill:#315cf4}.acb{fill:#e9edff;stroke:#315cf4}.on{fill:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#15161a}.gl{stroke:#23242a}.bx{fill:#1a1b20;stroke:#9a9a94}.ln{stroke:#9a9a94}.tx{stroke:#3a3b42}.ac{fill:#7e9bff}.acb{fill:#1b2240;stroke:#7e9bff}.on{fill:#0b0d14}}</style>
+  <rect class="bg" width="720" height="440"/>
+  <path class="gl" d="M0 40H720M0 80H720M0 120H720M0 160H720M0 200H720M0 240H720M0 280H720M0 320H720M0 360H720M0 400H720M40 0V440M80 0V440M120 0V440M160 0V440M200 0V440M240 0V440M280 0V440M320 0V440M360 0V440M400 0V440M440 0V440M480 0V440M520 0V440M560 0V440M600 0V440M640 0V440M680 0V440"/>
+  <g stroke-width="1.5">
+    <rect class="bx" x="80" y="40" width="560" height="360"/>
+    <path class="ln" d="M80 140H640M480 140V400"/>
+    <rect class="acb" x="120" y="260" width="320" height="80"/>
+  </g>
+  <path class="ln" stroke-width="3" d="M120 75H400M120 105H300"/>
+  <path class="tx" stroke-width="3" d="M120 175H440M120 200H440M120 225H350M120 370H440M510 180H600M510 210H580M510 240H600"/>
+  <path class="ac" d="M80 133l7 7-7 7-7-7zM640 133l7 7-7 7-7-7z"/>
+  <g class="ac"><rect x="580" y="70" width="40" height="40"/><rect x="60" y="180" width="40" height="40"/><rect x="420" y="280" width="40" height="40"/><rect x="540" y="280" width="40" height="40"/></g>
+  <g class="on" text-anchor="middle"><text x="600" y="99">1</text><text x="80" y="209">2</text><text x="440" y="309">3</text><text x="560" y="309">4</text></g>
+</svg>

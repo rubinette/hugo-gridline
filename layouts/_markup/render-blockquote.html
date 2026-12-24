@@ -12,7 +12,9 @@
   {{ $body }}
 </div>
 {{- else }}
+{{- /* A closing paragraph that starts with a dash is the attribution. */}}
+{{- $text := .Text | string | replaceRE `<p>((?:—|―|&mdash;)[^\n]*</p>\s*)$` `<p class="quote-source">$1` | safeHTML }}
 <blockquote{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
-  {{ .Text }}
+  {{ $text }}
 </blockquote>
 {{- end }}

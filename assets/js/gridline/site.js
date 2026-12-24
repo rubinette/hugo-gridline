@@ -1,4 +1,4 @@
-// Synced from gridline-style 0.1.0 (1e854b9) src/js/site.js by scripts/sync-gridline-style.py. Edit it there.
+// Synced from gridline-style 0.1.0 (58d39db) src/js/site.js by scripts/sync-gridline-style.py. Edit it there.
 // Gridline page behaviour: theme toggle, mobile navigation, docs navigation,
 // copy buttons, on-this-page highlight. Every feature checks for its markup,
 // so one file serves every template. Content stays usable without it.
@@ -55,14 +55,17 @@
   if (navigator.clipboard) {
     doc.querySelectorAll(".code-block").forEach((block) => {
       const btn = block.querySelector(".copy");
-      const code = block.querySelector("pre code") || block.querySelector("pre");
+      // With line numbers in a table, the first <pre> holds the numbers.
+      const code = block.querySelector(".lntd:last-child pre code") || block.querySelector("pre code") || block.querySelector("pre");
       if (!btn || !code) return;
       const label = btn.textContent;
       btn.hidden = false;
       btn.setAttribute("aria-live", "polite"); // screen readers hear "Copied
       btn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ""));
+          const copy = code.cloneNode(true);
+          copy.querySelectorAll(".ln").forEach((n) => n.remove());
+          await navigator.clipboard.writeText(copy.textContent.replace(/\n$/, ""));
           btn.textContent = btn.dataset.done || label;
           setTimeout(() => { btn.textContent = label; }, 1600);
         } catch (e) {}
@@ -101,23 +104,28 @@
     addEventListener("resize", watch, { passive: true });
   }
 
-  // Highlight the current section in an on-this-page rail.
-  const tocLinks = [...doc.querySelectorAll(".toc-aside a[href^='#']")];
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    const byHeading = new Map();
-    tocLinks.forEach((a) => {
-      const el = doc.getElementById(decodeURIComponent(a.hash.slice(1)));
-      if (el) byHeading.set(el, a);
-    });
+  // Highlight the current section in an on-this-page rail: the last heading
+  // above the upper third of the window, whichever way the reader got there.
+  const toc = [...doc.querySelectorAll(".toc-aside a[href^='#']")]
+    .map((link) => ({ link, heading: doc.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter((item) => item.heading);
+  if (toc.length) {
     let active = null;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        if (active) active.removeAttribute("aria-current");
-        active = byHeading.get(entry.target);
-        if (active) active.setAttribute("aria-current", "true");
-      });
-    }, { rootMargin: "-80px 0px -70% 0px" });
-    byHeading.forEach((_, el) => io.observe(el));
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const passed = toc.filter(({ heading }) => heading.getBoundingClientRect().top < innerHeight * 0.3);
+      const next = passed.length ? passed[passed.length - 1].link : null;
+      if (next === active) return;
+      if (active) active.removeAttribute("aria-current");
+      if (next) next.setAttribute("aria-current", "true");
+      active = next;
+    };
+    const queue = () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    };
+    update();
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue, { passive: true });
   }
 })();

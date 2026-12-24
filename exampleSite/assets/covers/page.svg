@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <g stroke="#8f8f88" stroke-opacity=".22">
+    <path d="M0 50H800M0 100H800M0 150H800M0 200H800M0 250H800M0 300H800M0 350H800M0 400H800M0 450H800"/>
+    <path d="M50 0V500M100 0V500M150 0V500M200 0V500M250 0V500M300 0V500M350 0V500M400 0V500M450 0V500M500 0V500M550 0V500M600 0V500M650 0V500M700 0V500M750 0V500"/>
+  </g>
+  <rect x="200" y="50" width="400" height="400" stroke="#8f8f88" stroke-width="1.5" fill="#8f8f88" fill-opacity=".08"/>
+  <path d="M200 150H600M500 150V450" stroke="#8f8f88" stroke-width="1.5"/>
+  <g stroke="#8f8f88" stroke-width="2" stroke-linecap="square">
+    <path d="M225 85H420M225 110H360"/>
+    <path d="M225 175H470M225 195H475M225 215H410"/>
+    <path d="M225 390H475M225 410H440"/>
+    <path d="M520 175H575M520 215H565"/>
+  </g>
+  <rect x="225" y="250" width="250" height="110" stroke="#315cf4" stroke-width="2" fill="#315cf4" fill-opacity=".06"/>
+  <path d="M245 280H350M245 305H420M245 330H320M520 195H580" stroke="#315cf4" stroke-width="2" stroke-linecap="square"/>
+  <g fill="#315cf4"><path d="M200 143l7 7-7 7-7-7zM600 143l7 7-7 7-7-7z"/></g>
+</svg>

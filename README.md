@@ -17,7 +17,7 @@ A grid-led editorial blog theme for Hugo: hairline construction lines, serif dis
 
 - **Blog home**: grid hero, three featured cards (the latest posts), category and author rail, compact post list grouped by year, pagination
 - **Posts**: category eyebrow, author avatars, date and reading time, a table of contents that highlights the current section as you scroll, a "See also" links box, tags, older / newer post links, related posts and a closing call to action
-- **Prose**: code blocks with a language label and copy button, Markdown alerts (`> [!NOTE]` and friends), framed figures with captions, horizontally scrolling tables, footnotes, `kbd` keys
+- **Prose**: code blocks with a language label and copy button, Markdown alerts (`> [!NOTE]` and friends), line highlights and line numbers, framed figures with captions, horizontally scrolling tables, task and definition lists, quotes with an attribution, footnotes, `kbd` keys; the example site's "Anatomy of a post" shows them all
 - **Mermaid diagrams**: rendered by [Pele](https://github.com/obsidianmd/pele), with colours and type that follow the theme and its light / dark mode, loaded only on pages that have a diagram
 - **Light and dark**: follows the system with a toggle that remembers the choice, or lock either one
 - **Multilingual**: English and Traditional Chinese interface strings built in, with each language's own date format (`Nov 10, 2026`, `2026年11月10日`); Chinese text uses CJK serif and sans faces, emphasis dots and strict line breaking
