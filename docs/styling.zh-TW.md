@@ -126,14 +126,21 @@ CSS 寫在 `assets/css/site.css`，再從這個檔案載入：
 
    ```sh
    python3 scripts/sync-gridline-style.py
+   python3 scripts/check.py
    hugo server -s exampleSite
    ```
 
-3. 在這裡提交，再到每個使用它的網站更新佈景主題（[做法](installation.zh-TW.md#1-加入佈景主題)）。
+3. 在這裡提交並推送。檢查通過後[發布新版本](#檢查與發布)，再到每個使用它的網站更新佈景主題（[做法](installation.zh-TW.md#1-加入佈景主題)）。
 
 gridline-style 放在別處時，用 `--from <路徑>` 或 `$GRIDLINE_STYLE` 指定。`--check` 不會改任何檔案，只回報兩邊是否一致。這個腳本會覆寫手動修改，也會刪除那些資料夾裡它不認得的檔案。
 
 範本、介面文字和 `hugo.toml` 屬於這個 repo，直接在這裡改。
+
+### 檢查與發布
+
+`scripts/check.py` 會建置示範站台和[安裝](installation.zh-TW.md)裡的設定檔，遇到 Hugo 警告、失效連結或不存在的錨點就算失敗。每次推送時，GitHub Actions 會用最低支援版本和較新版本的 Hugo 各跑一次，也會確認同步過來的檔案與 gridline-style 一致，並以三種寬度、淺色與深色打開每一種頁面（`.github/workflows/check.yml`）。
+
+要發布新版本時，等 `main` 的檢查通過，再推送 `v0.2.0` 這樣的標籤。已發布的標籤不要移動，因為 Go 的 module proxy 會保留第一次的內容。版本號以 0 開頭時，網站更新需要跟著修改就增加中間的數字，其他情況增加最後的數字。
 
 ### 升級 Pele
 

@@ -13,14 +13,19 @@ hugo new site my-site
 cd my-site
 git init
 git submodule add https://github.com/rubinette/hugo-gridline.git themes/hugo-gridline
+git -C themes/hugo-gridline checkout v0.1.0
 ```
+
+最後一行選定一個[已發布的版本](https://github.com/rubinette/hugo-gridline/tags)。`main` 分支隨時可能變動。
 
 在 `hugo.toml` 設定 `theme = "hugo-gridline"`，下面的設定檔都已經寫好。
 
-更新佈景主題時執行這行，再提交新版本：
+要更新佈景主題時，切換到較新的版本，看過網站沒問題再提交：
 
 ```sh
-git submodule update --remote themes/hugo-gridline
+git -C themes/hugo-gridline fetch --tags
+git -C themes/hugo-gridline checkout <版本>
+git add themes/hugo-gridline
 ```
 
 別人複製你的網站時要用 `git clone --recurse-submodules`，建置伺服器也一樣，否則 `themes/hugo-gridline` 會是空的。
@@ -43,7 +48,7 @@ hugo mod init github.com/you/my-site
     path = "github.com/rubinette/hugo-gridline"
 ```
 
-第一次建置會下載佈景主題，並把版本記在 `go.mod` 和 `go.sum`，兩個檔案都要提交。更新時執行：
+第一次建置會下載佈景主題，並把版本記在 `go.mod` 和 `go.sum`，兩個檔案都要提交。第一次會選最新的已發布版本，之後不會自己變動，要更新時執行：
 
 ```sh
 hugo mod get -u github.com/rubinette/hugo-gridline

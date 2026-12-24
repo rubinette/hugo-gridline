@@ -32,6 +32,7 @@ Requires Hugo **0.158.0** or later (for the `locale` / `label` language settings
 ```sh
 hugo new site my-site && cd my-site && git init
 git submodule add https://github.com/rubinette/hugo-gridline.git themes/hugo-gridline
+git -C themes/hugo-gridline checkout v0.1.0
 ```
 
 Then copy a configuration from [Installation](docs/installation.md#2-configure-the-site), for one language or two. Do not skip its two `_merge = "deep"` lines: Hugo ignores the theme's code, image and Chinese line-break settings without them. The theme can also be installed as a Hugo module.

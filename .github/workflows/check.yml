@@ -1,0 +1,59 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build with Hugo ${{ matrix.hugo }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version the theme supports (min_version in theme.toml), and a recent one.
+        hugo: ["0.158.0", "0.173.1"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Hugo
+        run: scripts/install-hugo.sh ${{ matrix.hugo }} "$RUNNER_TEMP/hugo"
+      - name: Build the example and starter sites, check links
+        run: python3 scripts/check.py --hugo "$RUNNER_TEMP/hugo/hugo"
+
+  layout:
+    name: Page layout and synced styles
+    runs-on: ubuntu-24.04
+    env:
+      BASE: http://localhost:8099
+    steps:
+      - uses: actions/checkout@v7
+      # The first line of each synced file names the gridline-style commit it came from.
+      - name: Get that gridline-style version
+        run: |
+          commit=$(sed -nE '1s/.*gridline-style [^ ]+ \(([0-9a-f]+)\).*/\1/p' assets/css/gridline/tokens.css)
+          test -n "$commit" || { echo "tokens.css does not name a clean gridline-style commit"; exit 1; }
+          git clone --quiet https://github.com/rubinette/gridline-style "$RUNNER_TEMP/gridline-style"
+          git -C "$RUNNER_TEMP/gridline-style" checkout --quiet "$commit"
+      - name: Synced files match it
+        run: python3 scripts/sync-gridline-style.py --check --from "$RUNNER_TEMP/gridline-style"
+      - name: Install Hugo
+        run: scripts/install-hugo.sh 0.173.1 "$RUNNER_TEMP/hugo"
+      - name: Build the example site
+        run: python3 scripts/check.py --hugo "$RUNNER_TEMP/hugo/hugo" --base-url "$BASE/"
+      - run: npm ci --prefix "$RUNNER_TEMP/gridline-style/scripts"
+      # Uses the Google Chrome that the runner image includes. One page per
+      # layout; the anatomy post uses every text block.
+      - name: Each kind of page at three widths, light and dark
+        run: |
+          python3 -m http.server 8099 --directory exampleSite/public >/dev/null 2>&1 &
+          curl --silent --fail --output /dev/null --retry 10 --retry-connrefused --retry-delay 1 "$BASE/"
+          pages=()
+          for lang in "" zh-tw/; do
+            for page in "" blog/anatomy-of-a-post/ blog/tagged/ blog/tagged/engineering/ blog/authors/ blog/authors/lin-yu/ tags/ about/ 404.html; do
+              pages+=("$BASE/$lang$page")
+            done
+          done
+          node "$RUNNER_TEMP/gridline-style/scripts/layout.mjs" "${pages[@]}"

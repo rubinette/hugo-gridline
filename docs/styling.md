@@ -126,14 +126,21 @@ This matters only when you work on the theme itself. With both repositories side
 
    ```sh
    python3 scripts/sync-gridline-style.py
+   python3 scripts/check.py
    hugo server -s exampleSite
    ```
 
-3. Commit here, then update the theme in each site that uses it ([how](installation.md#1-add-the-theme)).
+3. Commit and push here. Once the checks pass, [release a version](#checks-and-releases), then update the theme in each site that uses it ([how](installation.md#1-add-the-theme)).
 
 `--from <path>` or `$GRIDLINE_STYLE` points to a gridline-style somewhere else. `--check` changes nothing and reports whether the two match. The script overwrites hand edits and removes files it does not know from those folders.
 
 Templates, interface text and `hugo.toml` belong to this repository. Edit them here.
+
+### Checks and releases
+
+`scripts/check.py` builds the example site and the configurations in [Installation](installation.md), and fails on Hugo warnings, broken links and missing anchors. GitHub Actions runs it on every push with the oldest supported Hugo and a recent one. It also confirms that the synced files match gridline-style, and opens each kind of page at three widths in light and dark (`.github/workflows/check.yml`).
+
+To release, wait for the checks on `main` to pass, then push a tag such as `v0.2.0`. Never move a published tag: Go's module proxy keeps the first copy. While the version starts with 0, raise the middle number when sites need to change something to update, and the last number otherwise.
 
 ### Upgrade Pele
 

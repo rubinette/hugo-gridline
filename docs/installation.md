@@ -13,14 +13,19 @@ hugo new site my-site
 cd my-site
 git init
 git submodule add https://github.com/rubinette/hugo-gridline.git themes/hugo-gridline
+git -C themes/hugo-gridline checkout v0.1.0
 ```
+
+The last line picks a [released version](https://github.com/rubinette/hugo-gridline/tags). The `main` branch can change at any time.
 
 Set `theme = "hugo-gridline"` in `hugo.toml`, as the configurations below do.
 
-To update the theme, then commit the new version:
+To update the theme, check out a newer version, look at your site, then commit:
 
 ```sh
-git submodule update --remote themes/hugo-gridline
+git -C themes/hugo-gridline fetch --tags
+git -C themes/hugo-gridline checkout <version>
+git add themes/hugo-gridline
 ```
 
 Someone who clones your site needs `git clone --recurse-submodules`, and so does the build server. Without it `themes/hugo-gridline` is empty.
@@ -43,7 +48,7 @@ In `hugo.toml`, leave out the `theme` line and import the module instead:
     path = "github.com/rubinette/hugo-gridline"
 ```
 
-The first build downloads the theme and records its version in `go.mod` and `go.sum`; commit both. To update:
+The first build downloads the theme and records its version in `go.mod` and `go.sum`; commit both. It picks the latest released version and stays on it until you update:
 
 ```sh
 hugo mod get -u github.com/rubinette/hugo-gridline

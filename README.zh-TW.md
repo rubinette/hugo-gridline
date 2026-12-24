@@ -32,6 +32,7 @@
 ```sh
 hugo new site my-site && cd my-site && git init
 git submodule add https://github.com/rubinette/hugo-gridline.git themes/hugo-gridline
+git -C themes/hugo-gridline checkout v0.1.0
 ```
 
 接著從[安裝](docs/installation.zh-TW.md#2-設定網站)複製一份設定檔，單一語言或雙語都有。裡面兩行 `_merge = "deep"` 不能省略，否則佈景主題的程式碼、圖片和中文換行設定都不會生效。也可以用 Hugo module 安裝。
