@@ -89,7 +89,9 @@
 <style>:root{--accent:{{ . | safeCSS }}}</style>
 {{- end }}
 {{- with site.Params.accentDark }}
-<style>:root[data-theme="dark"]{--accent:{{ . | safeCSS }}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:{{ . | safeCSS }}}}</style>
+{{- /* The dark tokens are fixed values, so the tints are derived here (tokens.css derives the light ones). */}}
+{{- $dark := printf "--accent:%s;--accent-hover:color-mix(in oklab,var(--accent),white 30%%);--accent-soft:color-mix(in oklab,var(--accent),var(--canvas) 86%%);--accent-line:color-mix(in oklab,var(--accent),var(--canvas) 68%%);--band:color-mix(in oklab,var(--accent),transparent 92%%)" . | safeCSS }}
+<style>:root[data-theme="dark"]{ {{- $dark -}} }@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){ {{- $dark -}} }}</style>
 {{- end }}
 
 {{- partial "social.html" . }}

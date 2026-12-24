@@ -30,32 +30,13 @@
 ## 安裝
 
 ```sh
-cd your-site
+hugo new site my-site && cd my-site && git init
 git submodule add https://github.com/rubinette/hugo-gridline.git themes/hugo-gridline
 ```
 
-在網站設定檔加入：
+接著從[安裝](docs/installation.zh-TW.md#2-設定網站)複製一份設定檔，單一語言或雙語都有。裡面兩行 `_merge = "deep"` 不能省略，否則佈景主題的程式碼、圖片和中文換行設定都不會生效。也可以用 Hugo module 安裝。
 
-```toml
-theme = "hugo-gridline"
-
-[params]
-  mainSections = ["blog"]   # 哪個 section 是部落格
-
-[taxonomies]
-  category = "categories"
-  tag = "tags"
-  author = "authors"        # 作者頭像與作者頁需要這個 taxonomy
-
-# 重要：Hugo 預設不會合併佈景主題的 [markup] 與 [related]。
-# 不加這兩行，程式碼上色、圖片說明、中文換行與相關文章設定都不會生效。
-[markup]
-  _merge = "deep"
-[related]
-  _merge = "deep"
-```
-
-### 執行示範站台
+想先看看成果：
 
 ```sh
 git clone https://github.com/rubinette/hugo-gridline.git
@@ -63,113 +44,15 @@ cd hugo-gridline
 hugo server -s exampleSite
 ```
 
-`exampleSite/themes/hugo-gridline` 是指向 repo 根目錄的符號連結，所以不論資料夾叫什麼名字都能直接執行。Windows 上若 git 沒有啟用符號連結（`core.symlinks`），請把資料夾命名為 `hugo-gridline`，改用 `hugo server -s exampleSite --themesDir ../..`。
+## 文件
 
-示範站台（`exampleSite/`）是雙語的（英文為預設、繁體中文在 `/zh-tw/`），內容為虛構的 Orbitline 團隊部落格。
-
-## 設定參數
-
-| 參數 | 預設 | 說明 |
-| --- | --- | --- |
-| `colorScheme` | `"auto"` | `auto` 跟隨系統並顯示切換按鈕；`light` / `dark` 鎖定 |
-| `accent` / `accentDark` | — | 覆寫強調色（例如 `"#0f766e"`），淺色底色與色帶會自動推導 |
-| `monogram` | 標題首字 | 品牌方框裡的字 |
-| `description` | — | 首頁副標與 meta 描述 |
-| `featuredCount` | `3` | 精選卡片數量 |
-| `featuredRow` | `"latest"` | `latest` 放最新文章；`featured` 先放 `featured: true` 的文章 |
-| `showReadingTime` / `showToc` / `showRelated` | `true` | 開關閱讀時間、目錄、相關文章 |
-| `images` | — | 預設的社群預覽圖（放在 `static/` 或 `assets/` 的 1200 × 630 PNG／JPG，或網址）；可依語言分別設定 |
-| `webFonts` | `false` | 載入網路字型，以 `unicode-range` 分片，只下載頁面用到的字：IBM Plex Serif／Sans 與 Lilex（Google Fonts）；中文頁面另載思源宋體 Noto Serif TC（標題）與 IBM Plex Sans TC（內文，由網站自己的 `static/fonts/` 提供）。關閉時退回系統字型（中文為思源黑體、蘋方、微軟正黑）。舊名 `googleFonts` 仍可使用 |
-| `hero.eyebrow` / `hero.title` / `hero.subtitle` | — | 首頁主視覺文字；`eyebrow` 若只是重複標題就省略 |
-| `headerButton.label` / `.url` | — | 頁首右側的主要按鈕 |
-| `cta.title` / `.text` / `.buttons[]` | — | 文章結尾的行動呼籲區塊；`buttons` 每項有 `label`、`url`、`primary`。`text` 只在說出標題和按鈕沒說的事時才加 |
-
-選單：`menus.main` 是頁首導覽；`menus.footer` 用 `identifier` + `parent` 組成頁尾欄位。完整範例見 `exampleSite/hugo.toml`。
-
-建議另外設定 `hasCJKLanguage = true`，閱讀時間與摘要才會正確計算中文字數。
-
-## 文章 front matter
-
-```yaml
----
-title: 多人編輯的資料模型
-date: 2026-11-10
-description: 卡片摘要與 meta description
-authors: [lin-yu]            # authors taxonomy 的 term
-categories: [engineering]
-tags: [協作, rust]
-featured: true               # featuredRow = "featured" 時排在精選列前面
-cover: cover.png             # 卡片圖片：page bundle、assets/ 或網址
-images: [share.png]          # 社群預覽圖（選填；未設定時使用 PNG／JPG 封面）
-subtitle: 標題下方的導言（選用）
-guest: 葉知秋                 # 顯示「與 葉知秋 對談」標籤
-badge: 自訂標籤               # 覆寫列表上的標籤
-links:                       # 目錄下方的「延伸連結」
-  - title: 路線圖
-    url: /roadmap/
-toc: false                   # 關閉這篇的目錄
-related: false               # 關閉這篇的相關文章
-cta: false                   # 關閉這篇的結尾區塊
----
-```
-
-列表上每篇文章只顯示一個標籤，優先順序：`badge` → `featured` → `guest` → 第一個分類。
-
-### 作者
-
-在 `content/authors/<slug>/_index.md` 建立作者頁：
-
-```yaml
----
-title: 林語
-role: 編輯器核心        # 顯示在作者頁的名字上方
-avatar: avatar.jpg      # 選用：bundle 內、assets/ 或網址；沒有就顯示姓名縮寫
-initials: 林            # 選用：覆寫縮寫
----
-作者簡介（顯示在作者頁主視覺）
-```
-
-分類頁同理：`content/categories/<slug>/_index.md` 可設定 `title` 與 `description`。想要 `/blog/tagged/engineering/` 這種網址，參考示範站台的 `permalinks` 設定（用 `:contentbasename`，不要用 `:slug`，否則會用中文標題當網址）。
-
-## Markdown 擴充
-
-````markdown
-![替代文字](diagram.png "這行會變成圖片下方的說明")
-
-```rust {title="src/id.rs"}
-// title 會顯示在程式碼區塊的標頭，沒有就顯示語言
-```
-
-> [!NOTE]
-> 也支援 TIP、IMPORTANT、WARNING、CAUTION。
-
-```mermaid {caption="圖表下方的說明（選用）"}
-flowchart LR
-    A[Markdown] --> B[SVG]
-```
-
-{{</* kbd "⌘ K" */>}}
-{{</* video src="demo.mp4" poster="demo.jpg" caption="說明文字" */>}}
-````
-
-### Mermaid 圖表
-
-` ```mermaid ` 程式碼區塊會在瀏覽器中由 [Pele](https://github.com/obsidianmd/pele) 1.13.0 渲染成 SVG，支援 Mermaid 12.1 的所有圖表類型（流程圖、循序圖、狀態圖、甘特圖、圓餅圖等）。
-
-- **不需要任何設定**。Pele 存放在佈景主題的 `assets/vendor/pele/` 裡，不經過 CDN，也沒有對外連線。
-- **只在需要時載入**。沒有圖表的頁面不會載入任何東西；有圖表的頁面只下載用到的圖表類型（通常 10–20 個小檔案，不是全部 87 個）。
-- **跟著佈景主題走**。顏色、字型都對應到佈景主題的 CSS 變數，所以會跟著深淺色切換和 `params.accent`，不需要重新渲染。圖表的系列色以強調色和中性灰交錯，在兩種模式下對背景的對比都至少 4.2:1。
-- **語法錯誤**會直接顯示在圖表位置，標出行號；未啟用 JavaScript 時則顯示原始碼。
-- 圖表太寬、必須縮小才放得下時，右下角會出現放大／縮小按鈕。
-- 每張圖表右下角都有「放大到視窗」按鈕，會把整張圖縮放到填滿視窗顯示；放大後右下角有放大／縮小／重設按鈕，可拖曳平移；按 Esc、關閉按鈕或點擊外框外側即可關閉。
-
-要調整圖表樣式，可以覆寫 `.mermaid-diagram, .diagram-viewer-canvas` 上的 `--pele-*` 變數（見 `assets/css/gridline/diagram.css`）。要升級 Pele：把新版 npm 套件 `dist/esm/` 裡的 `lazy.js` 和 `chunks/` 放進 `assets/vendor/pele/<版本>/`，再更新 `layouts/_partials/mermaid.html` 裡的版本號。
-
-## 客製化
-
-- **額外的 `<head>` 內容**（分析工具、字型）：在網站建立 `layouts/_partials/extend-head.html`
-- **樣式**：所有顏色、字型、間距都是 `assets/css/gridline/tokens.css` 裡的 CSS 變數。要調整個別數值，在 `extend-head.html` 加一段 `<style>` 覆寫變數；要整份替換某個模組，在網站建立同路徑的檔案（例如 `assets/css/gridline/tokens.css`）
-- **介面字串**：在網站的 `i18n/<lang>.toml` 覆寫任一鍵值；新增語言請參考 `i18n/en.toml`
+| | |
+| --- | --- |
+| [安裝](docs/installation.zh-TW.md) | 用 submodule 或 Hugo module 安裝、可直接複製的設定檔、第一篇文章、發布前確認 |
+| [設定](docs/configuration.zh-TW.md) | 所有參數、選單、網址 |
+| [多語系](docs/languages.zh-TW.md) | 英文與繁體中文、翻譯內容、修改介面文字、新增語言 |
+| [寫作](docs/writing.zh-TW.md) | front matter、作者、分類、內文區塊、圖表、短代碼 |
+| [樣式](docs/styling.zh-TW.md) | 強調色、深色模式、字型、自己的 CSS、從 gridline-style 同步 |
 
 ## 品牌與圖示
 
@@ -179,17 +62,6 @@ Gridline 是設計系統與本佈景主題的名稱（指程式庫時寫 `hugo-g
 - **圖示。** 佈景主題預設附上 Gridline 標誌：`favicon.svg`（跟著深淺色切換）、`favicon.png`（32 px）與 `apple-touch-icon.png`（180 px）。在網站的 `static/` 放同名檔案即可替換。
 - **社群預覽圖。** 把 `params.images` 設為 1200 × 630 的圖片。示範站台的 `exampleSite/assets/og/og-zh-tw.svg` 依 Gridline 預覽圖版型，換上站台自己的字首標記與名稱；複製後改文字再匯出 PNG 即可。
 - 示範內容裡的 Orbitline 是**虛構**產品，頁尾與前幾篇文章都有註明。建立自己的網站時請全部替換。
-
-## 樣式來源：gridline-style
-
-`assets/css/gridline/` 與 `assets/js/gridline/` 不是在這裡手寫的，而是從設計系統 [gridline-style](https://github.com/rubinette/gridline-style) 的 `src/css`、`src/js` 同步過來；每個檔案第一行都註明來源版本。`static/` 裡的圖示與 README 的標誌圖也同樣從它的 `brand/` 資料夾同步。`layouts/_partials/head.html` 依固定順序合併這些模組（tokens、base、construction、components、prose、blog、diagram、syntax）。
-
-要修改樣式，請在 gridline-style 修改後同步回來：
-
-```bash
-python3 scripts/sync-gridline-style.py            # 預設讀取 ../gridline-style，或用 --from / $GRIDLINE_STYLE 指定
-python3 scripts/sync-gridline-style.py --check    # 檢查是否與 gridline-style 一致
-```
 
 ## 授權
 

@@ -28,7 +28,7 @@
       </button>
       {{- end }}
       {{- with site.Params.headerButton }}
-      <a class="button primary header-button" href="{{ .url | relLangURL }}">{{ .label }}</a>
+      <a class="button primary header-button" href="{{ .url | strings.TrimPrefix "/" | relLangURL }}">{{ .label }}</a>
       {{- end }}
       <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>{{ T "menu" }}</button>
     </div>

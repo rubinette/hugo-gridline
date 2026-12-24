@@ -9,7 +9,7 @@
     {{- with .buttons }}
     <div class="actions">
       {{- /* Secondary buttons lead somewhere else on the site: an arrow marks navigation. */}}
-      {{- range . }}<a class="button{{ if .primary }} primary{{ end }}" href="{{ .url | relLangURL }}">{{ .label }}{{ if not .primary }} <span class="arrow" aria-hidden="true">→</span>{{ end }}</a>{{ end }}
+      {{- range . }}<a class="button{{ if .primary }} primary{{ end }}" href="{{ .url | strings.TrimPrefix "/" | relLangURL }}">{{ .label }}{{ if not .primary }} <span class="arrow" aria-hidden="true">→</span>{{ end }}</a>{{ end }}
     </div>
     {{- end }}
   </div>

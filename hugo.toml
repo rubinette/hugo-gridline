@@ -1,5 +1,9 @@
 # Theme defaults. A site's own config overrides any of these.
 
+[module]
+  [module.hugoVersion]
+    min = "0.158.0"
+
 [params]
   # "auto" follows the reader's system and shows a toggle; "light" or "dark" locks it.
   colorScheme = "auto"
