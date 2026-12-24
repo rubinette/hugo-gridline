@@ -40,15 +40,35 @@
   Chinese pages add Noto Serif TC (titles) and IBM Plex Sans TC (text, interface, Chinese in mono).
   googleFonts is the older name of webFonts. */ -}}
 {{- if or site.Params.webFonts site.Params.googleFonts }}
-{{- $zh := hasPrefix (lower site.Language.Lang) "zh" }}
-{{- $families := "family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lilex:wght@400;500;600" }}
-{{- if $zh }}{{ $families = printf "%s&family=Noto+Serif+TC:wght@400;500" $families }}{{ end }}
+{{- $g := "https://fonts.googleapis.com/css2?family=" }}
+{{- $urls := slice (printf "%sIBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lilex:wght@400;500;600&display=swap" $g) }}
+{{- if hasPrefix (lower site.Language.Lang) "zh" }}
+{{- /* One request per weight: asked for together, Google serves a variable font twice the size. */}}
+{{- $urls = $urls | append (printf "%sNoto+Serif+TC:wght@400&display=swap" $g) (printf "%sNoto+Serif+TC:wght@500&display=swap" $g) ("fonts/ibm-plex-sans-tc/plex-sans-tc.css" | relURL) }}
+{{- end }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ $families | safeURL }}&display=swap">
-{{- if $zh }}
-<link rel="stylesheet" href="{{ "fonts/ibm-plex-sans-tc/plex-sans-tc.css" | relURL }}">
-{{- end }}
+<script>(function (urls) {
+  // Added by script, a stylesheet does not hold up the first paint: text shows in a
+  // platform face and swaps. All of them switch on together (media), so no text
+  // borrows a weight or face from one that happened to arrive first and downloads
+  // slices it does not need. Once a page of this visit has loaded them they come from
+  // cache, so later pages wait for them (blocking="render") and do not flash.
+  var seen = null, links = [], left = urls.length;
+  function done() {
+    if (!--left) links.forEach(function (link) { link.media = "all"; });
+  }
+  try { seen = sessionStorage.getItem("gridline-fonts"); sessionStorage.setItem("gridline-fonts", "1"); } catch (e) {}
+  urls.forEach(function (url) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = url;
+    if (seen) link.setAttribute("blocking", "render");
+    else { link.media = "print"; link.onload = link.onerror = done; links.push(link); }
+    document.head.appendChild(link);
+  });
+})({{ $urls }});</script>
+<noscript>{{ range $urls }}<link rel="stylesheet" href="{{ . | safeURL }}">{{ end }}</noscript>
 {{- end }}
 
 {{- /* The Gridline design system, synced from gridline-style (scripts/sync-gridline-style.py).

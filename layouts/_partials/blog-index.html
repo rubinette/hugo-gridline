@@ -18,8 +18,8 @@
   {{- $newest := index $pages 0 }}
 <section class="featured" aria-label="{{ T "featured" }}">
   <div class="frame card-grid">
-    {{- range first $n $row }}
-      {{- partial "card.html" (dict "page" . "h" "h2" "newest" (eq . $newest)) }}
+    {{- range $i, $p := first $n $row }}
+      {{- partial "card.html" (dict "page" $p "h" "h2" "newest" (eq $p $newest) "eager" (eq $i 0)) }}
     {{- end }}
   </div>
 </section>

@@ -1,0 +1,8 @@
+{{- /* The page's content. Task-list checkboxes come out of Markdown without a name:
+  give each one its state (WCAG 4.1.2), since the item's text follows it. */ -}}
+{{- $html := .Content }}
+{{- if in $html `type="checkbox"` }}
+  {{- $html = replace $html `<input checked="" disabled="" type="checkbox">` (printf `<input checked="" disabled="" type="checkbox" aria-label="%s">` (T "task_done")) }}
+  {{- $html = replace $html `<input disabled="" type="checkbox">` (printf `<input disabled="" type="checkbox" aria-label="%s">` (T "task_open")) }}
+{{- end }}
+{{- $html | safeHTML -}}

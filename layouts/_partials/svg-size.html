@@ -1,0 +1,15 @@
+{{- /* Context: an SVG resource. Returns dict width/height from its width and height attributes,
+  else its viewBox, so <img> can reserve the space (Hugo reads no size from SVGs).
+  Empty when the file states neither. */ -}}
+{{- $out := dict }}
+{{- $tag := index (findRE `(?s)<svg\b[^>]*>` .Content 1) 0 | default "" }}
+{{- $w := index (findRESubmatch `\swidth=["']([0-9.]+)(?:px)?["']` $tag 1) 0 }}
+{{- $h := index (findRESubmatch `\sheight=["']([0-9.]+)(?:px)?["']` $tag 1) 0 }}
+{{- if and $w $h }}
+  {{- $out = dict "width" (math.Round (float (index $w 1))) "height" (math.Round (float (index $h 1))) }}
+{{- else }}
+  {{- with index (findRESubmatch `\sviewBox=["']\s*[-0-9.]+[\s,]+[-0-9.]+[\s,]+([0-9.]+)[\s,]+([0-9.]+)` $tag 1) 0 }}
+    {{- $out = dict "width" (math.Round (float (index . 1))) "height" (math.Round (float (index . 2))) }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

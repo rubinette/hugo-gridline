@@ -6,7 +6,9 @@
 {{- if not $u.IsAbs }}
   {{- with or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) }}
     {{- $src = .RelPermalink }}
-    {{- if and (eq .ResourceType "image") (not (in (slice "svg" "svg+xml") .MediaType.SubType)) }}
+    {{- if in (slice "svg" "svg+xml") .MediaType.SubType }}
+      {{- with partial "svg-size.html" . }}{{ $width = .width }}{{ $height = .height }}{{ end }}
+    {{- else if eq .ResourceType "image" }}
       {{- $width = .Width }}{{ $height = .Height }}
     {{- end }}
   {{- end }}

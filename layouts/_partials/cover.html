@@ -11,6 +11,7 @@
       {{- $out = dict "src" $r.RelPermalink "width" $r.Width "height" $r.Height }}
     {{- else }}
       {{- $out = dict "src" $img.RelPermalink }}
+      {{- if in (slice "svg" "svg+xml") $img.MediaType.SubType }}{{ $out = merge $out (partial "svg-size.html" $img) }}{{ end }}
     {{- end }}
   {{- else }}
     {{- $out = dict "src" ($src | relURL) }}
