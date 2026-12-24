@@ -67,4 +67,4 @@ Gridline 是設計系統與本佈景主題的名稱（指程式庫時寫 `hugo-g
 
 MIT。
 
-`assets/vendor/pele/` 內含 [Pele](https://github.com/obsidianmd/pele)（MIT，© kepano），授權條款與其中引用的 Lucide 圖示（ISC）一併保留在 `assets/vendor/pele/1.13.0/LICENSE.txt`，並會隨圖表一起發布到網站。
+`assets/lib/pele/` 內含 [Pele](https://github.com/obsidianmd/pele)（MIT，© kepano），授權條款與其中引用的 Lucide 圖示（ISC）一併保留在 `assets/lib/pele/1.13.0/LICENSE.txt`，並會隨圖表一起發布到網站。

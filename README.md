@@ -67,4 +67,4 @@ Gridline is the name of the design system and of this theme (`hugo-gridline` whe
 
 MIT.
 
-`assets/vendor/pele/` contains [Pele](https://github.com/obsidianmd/pele) (MIT, © kepano). Its licence, together with that of the Lucide icons it uses (ISC), is kept in `assets/vendor/pele/1.13.0/LICENSE.txt` and is published with the site alongside the diagrams.
+`assets/lib/pele/` contains [Pele](https://github.com/obsidianmd/pele) (MIT, © kepano). Its licence, together with that of the Lucide icons it uses (ISC), is kept in `assets/lib/pele/1.13.0/LICENSE.txt` and is published with the site alongside the diagrams.

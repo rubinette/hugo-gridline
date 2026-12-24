@@ -137,4 +137,4 @@ Templates, interface text and `hugo.toml` belong to this repository. Edit them h
 
 ### Upgrade Pele
 
-Put `lazy.js` and `chunks/` from the npm package's `dist/esm/`, together with its licence as `LICENSE.txt`, into `assets/vendor/pele/<version>/`. Then change the version in `layouts/_partials/mermaid.html`.
+Put `lazy.js` and `chunks/` from the npm package's `dist/esm/`, together with its licence as `LICENSE.txt`, into `assets/lib/pele/<version>/`. Then change the version in `layouts/_partials/mermaid.html`.

@@ -137,4 +137,4 @@ gridline-style 放在別處時，用 `--from <路徑>` 或 `$GRIDLINE_STYLE` 指
 
 ### 升級 Pele
 
-把 npm 套件 `dist/esm/` 裡的 `lazy.js` 和 `chunks/`，連同授權檔 `LICENSE.txt`，放進 `assets/vendor/pele/<版本>/`，再更新 `layouts/_partials/mermaid.html` 裡的版本號。
+把 npm 套件 `dist/esm/` 裡的 `lazy.js` 和 `chunks/`，連同授權檔 `LICENSE.txt`，放進 `assets/lib/pele/<版本>/`，再更新 `layouts/_partials/mermaid.html` 裡的版本號。
